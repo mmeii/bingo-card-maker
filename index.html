@@ -17,31 +17,60 @@
     <link rel="icon" type="image/png" href="icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
     <script src="app.js" defer></script>
   </head>
   <body>
-<main class="bingo">
-  <a class="sticker" href="https://iammei.com/">← More from Mei</a>
-  <h1>2027 Bingo Card Maker</h1>
-  <p>Type your goals, one per line. Your card stays on your device.</p>
+    <div class="confetti" aria-hidden="true"></div>
 
-  <div class="bingo-layout">
-    <form id="form">
-      <label for="goals">Your goals</label>
-      <textarea id="goals" rows="12" placeholder="Run a 5K&#10;Read 12 books&#10;Learn to make tiramisu"></textarea>
-      <p id="count" aria-live="polite"></p>
-      <label class="check"><input type="checkbox" id="fill" checked /> Fill empty squares with ideas</label>
-      <div class="buttons">
-        <button type="button" class="sticker" id="shuffle">Shuffle</button>
-        <button type="button" class="sticker" id="download">Download</button>
-        <button type="button" class="sticker" id="share" hidden>Share</button>
+    <header>
+      <a class="back" href="https://iammei.com/">← More from Mei</a>
+      <p class="balls" aria-hidden="true"><span>2</span><span>0</span><span>2</span><span>7</span></p>
+      <h1><span class="sr-only">2027 </span>Bingo Card Maker</h1>
+      <p class="tagline">Call your shots. Make your card. Dare your group chat.</p>
+    </header>
+
+    <main>
+      <div class="stage">
+        <div class="board" id="board">
+          <canvas id="card" width="1080" height="1350" aria-hidden="true"></canvas>
+          <div id="squares" role="group" aria-label="Your bingo card. Press a goal to stamp it done."></div>
+        </div>
+        <p class="hint">Done one? Tap its square to stamp it.</p>
+        <p class="hint" id="locked" hidden>Shuffle is off while squares are stamped.</p>
       </div>
-    </form>
 
-    <canvas id="card" width="1080" height="1350" role="img" aria-label="Preview of your 2027 bingo card"></canvas>
-  </div>
-</main>
+      <form id="form" class="panel">
+        <div class="row">
+          <label for="goals">Your 2027 goals</label>
+          <span id="count" aria-live="polite"></span>
+        </div>
+        <div class="meter" aria-hidden="true"><div id="meter"></div></div>
+        <textarea id="goals" rows="6" placeholder="One per line, like:&#10;Run a 5K&#10;Read 12 books"></textarea>
+        <p id="limit">Up to 40 characters a line. Saved only on your device.</p>
+        <div class="ideas">
+          <p>Need ideas? Tap to add.</p>
+          <div id="chips"></div>
+          <button type="button" class="link" id="more">More ideas</button>
+          <button type="button" class="link" id="surprise">Surprise me: fill the rest</button>
+        </div>
+
+        <fieldset>
+          <legend>Pick a vibe</legend>
+          <label><input type="radio" name="theme" value="party" checked /><span>Party</span></label>
+          <label><input type="radio" name="theme" value="bubblegum" /><span>Bubblegum</span></label>
+          <label><input type="radio" name="theme" value="midnight" /><span>Midnight</span></label>
+        </fieldset>
+
+        <div class="buttons">
+          <button type="button" class="primary" id="download">Download card</button>
+          <button type="button" id="shuffle">🎲 Shuffle</button>
+          <button type="button" id="share" hidden>Share card</button>
+        </div>
+      </form>
+    </main>
+    <canvas id="mini" width="270" height="338" aria-hidden="true" hidden></canvas>
+    <p id="toast" role="status"></p>
   </body>
 </html>

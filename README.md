@@ -7,8 +7,11 @@ Type your goals, get a 5x5 bingo card to download and share. A tiny experiment f
 ## What's in it
 
 - A card drawn on canvas that updates as you type, saved as a 1080×1350 PNG
-- Ideas for empty squares, and a shuffle button
-- Sharing through the Web Share API, where supported
+- Tap-to-add ideas, or fill the rest in one go, and a shuffle button
+- Tap a square to stamp it done, with a celebration for five in a row
+- Three color themes
+- Sharing through the Web Share API, which leads on phones
+- Keyboard and screen reader access to every square
 - No accounts or backend: goals stay in your browser
 
 ## Run it
