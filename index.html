@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2027 Bingo Card Maker | Mei</title>
+    <meta name="description" content="Type your goals for 2027, get a 5x5 bingo card and download it to share." />
+    <link rel="canonical" href="https://bingo.iammei.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bingo.iammei.com/" />
+    <meta property="og:title" content="Make your 2027 bingo card" />
+    <meta property="og:description" content="Type your goals for 2027, get a 5x5 bingo card and download it to share." />
+    <meta property="og:image" content="https://bingo.iammei.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+<main class="bingo">
+  <a class="sticker" href="https://iammei.com/">← More from Mei</a>
+  <h1>2027 Bingo Card Maker</h1>
+  <p>Type your goals, one per line. Your card stays on your device.</p>
+
+  <div class="bingo-layout">
+    <form id="form">
+      <label for="goals">Your goals</label>
+      <textarea id="goals" rows="12" placeholder="Run a 5K&#10;Read 12 books&#10;Learn to make tiramisu"></textarea>
+      <p id="count" aria-live="polite"></p>
+      <label class="check"><input type="checkbox" id="fill" checked /> Fill empty squares with ideas</label>
+      <div class="buttons">
+        <button type="button" class="sticker" id="shuffle">Shuffle</button>
+        <button type="button" class="sticker" id="download">Download</button>
+        <button type="button" class="sticker" id="share" hidden>Share</button>
+      </div>
+    </form>
+
+    <canvas id="card" width="1080" height="1350" role="img" aria-label="Preview of your 2027 bingo card"></canvas>
+  </div>
+</main>
+  </body>
+</html>
