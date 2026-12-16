@@ -241,3 +241,13 @@ button.link { padding: 4px 0; margin-right: 16px; background: none; color: #3d35
 
 #locked[hidden] { display: none; }
 button:disabled:not(#squares button) { opacity: 0.45; cursor: default; }
+
+/* The three vibes share one row, down to the narrowest phones. */
+fieldset { flex-wrap: nowrap; }
+fieldset label { flex: auto; }
+fieldset span { padding-inline: 8px; text-align: center; font-size: 0.95rem; }
+@media (max-width: 360px) {
+  .panel { padding-inline: 18px; }
+  fieldset { gap: 6px; }
+  fieldset span { padding-inline: 4px; font-size: 0.85rem; }
+}

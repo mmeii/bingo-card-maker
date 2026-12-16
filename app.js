@@ -395,9 +395,21 @@ const measure = () => {
 
 // A small copy of the card that stays in view once the real one has scrolled away.
 const mini = document.getElementById('mini');
-new IntersectionObserver(([entry]) => (mini.hidden = entry.intersectionRatio > 0.4), { threshold: [0, 0.4, 0.5] })
-  .observe(canvas);
-mini.addEventListener('click', () => canvas.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }));
+// It shows only while typing, so it never sits over the rest of the form.
+let cardSeen = true;
+const peek = () => (mini.hidden = cardSeen || document.activeElement !== goals);
+new IntersectionObserver(([entry]) => {
+  cardSeen = entry.intersectionRatio > 0.4;
+  peek();
+}, { threshold: [0, 0.4, 0.5] }).observe(canvas);
+goals.addEventListener('focus', peek);
+goals.addEventListener('blur', peek);
+// Pressing the preview must not blur the box first, or it would vanish before the tap lands.
+mini.addEventListener('pointerdown', (event) => event.preventDefault());
+mini.addEventListener('click', () => {
+  goals.blur();
+  canvas.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
+});
 
 const picture = () =>
   new Promise((resolve, reject) =>
