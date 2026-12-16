@@ -69,7 +69,10 @@ const entries = () => {
 // The 25 squares in card order; the free one is null and unused ones are empty.
 // Adding goals past 24 leaves the card as it is; Shuffle swaps them in.
 const squares = () => {
-  const items = entries().filter(({ key }) => !bench.has(key)).slice(0, SQUARES);
+  // Goals sitting out come back as soon as there is room for them.
+  const sitsOut = ({ key }) => bench.has(key);
+  const all = entries();
+  const items = [...all.filter((goal) => !sitsOut(goal)), ...all.filter(sitsOut)].slice(0, SQUARES);
   while (items.length < SQUARES) items.push('');
   const out = shuffled(items);
   out.splice(12, 0, null);
@@ -269,7 +272,23 @@ const paint = () => {
   describe();
 };
 
+// Fixing a typo keeps that goal's stamp: when one line changed, carry it over.
+let previous = entries();
+const carryOver = () => {
+  const now = entries();
+  const changed = now.filter((goal, i) => goal.text !== previous[i]?.text);
+  if (now.length === previous.length && changed.length === 1) {
+    const old = previous[now.indexOf(changed[0])].key;
+    [done, bench].forEach((set) => set.delete(old) && set.add(changed[0].key));
+  }
+  previous = now;
+  // A deleted goal takes its stamp with it, so a new one never arrives stamped.
+  const keys = new Set(now.map(({ key }) => key));
+  done.forEach((key) => keys.has(key) || done.delete(key));
+};
+
 const update = () => {
+  carryOver();
   const total = typedGoals().length;
   const finished = entries().filter(({ key }) => done.has(key)).length;
   // Shuffling stamped squares could line up a bingo nobody earned.
